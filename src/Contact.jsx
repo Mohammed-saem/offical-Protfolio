@@ -1,57 +1,6 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Send, Phone } from 'lucide-react';
-
-const GithubIcon = ({ size = 20 }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
-
-const LinkedinIcon = ({ size = 20 }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect width="4" height="12" x="2" y="9" rx="1" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-
-const TwitterIcon = ({ size = 20 }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
-    <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
-  </svg>
-);
+import { Mail, MapPin, Send } from 'lucide-react';
+import { FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
 
 
 const API_URL = import.meta.env.DEV
@@ -96,7 +45,7 @@ export default function Contact() {
     const finalSubject = formData.subject === 'Other' ? formData.customSubject : formData.subject;
 
     const controller = new AbortController();
-   
+
     const timer = setTimeout(() => controller.abort(), 60000);
 
     try {
@@ -112,7 +61,7 @@ export default function Contact() {
           message: formData.message
         }),
       });
-     const data = await response.json();
+      const data = await response.json();
 
       if (response.ok && data.success) {
         setStatus({
@@ -172,20 +121,6 @@ export default function Contact() {
                 </div>
               </a>
 
-       
-              <a href="tel:+9194610*****" className="contact-method">
-                <div className="method-icon">
-                  <Phone size={20} />
-                </div>
-                <div className="method-info">
-                  <h4>Phone</h4>
-                  <p>
-                    <span className="contact-link">
-                      +91 94610*****
-                    </span>
-                  </p>
-                </div>
-              </a>
 
               <div className="contact-method">
                 <div className="method-icon">
@@ -200,14 +135,15 @@ export default function Contact() {
 
             <div className="socials-list">
               <a
-                href="https://github.com"
+                href="https://github.com/Mohammed-saem"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-link"
                 title="GitHub"
               >
-                <GithubIcon size={20} />
+                <FaGithub size={20} aria-hidden="true" />
               </a>
+              {/* TODO: Replace with your personal LinkedIn profile URL */}
               <a
                 href="https://linkedin.com"
                 target="_blank"
@@ -215,16 +151,16 @@ export default function Contact() {
                 className="social-link"
                 title="LinkedIn"
               >
-                <LinkedinIcon size={20} />
+                <FaLinkedin size={20} aria-hidden="true" />
               </a>
               <a
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-link"
-                title="Twitter"
+                title="X (Twitter)"
               >
-                <TwitterIcon size={20} />
+                <FaXTwitter size={19} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -343,7 +279,7 @@ export default function Contact() {
 
         <div className="footer-bar reveal">
           <div className="footer-logo">
-            <span>M.Saem</span> /
+            <span>Mohammed Saem</span>
           </div>
           <div>
             &copy; {new Date().getFullYear()} Mohammed Saem. All rights reserved. Made with React &amp; CSS.

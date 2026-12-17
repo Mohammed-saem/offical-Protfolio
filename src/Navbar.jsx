@@ -50,6 +50,15 @@ export default function Navbar() {
     };
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
+
   const closeMenu = () => setIsOpen(false);
 
   const getLinkClass = (sectionId) => {
@@ -84,11 +93,11 @@ export default function Navbar() {
           className="logo"
           onClick={(e) => handleNavLinkClick(e, '/#hero')}
         >
-          <span>&lt;</span>M.Saem<span> /&gt;</span>
+          Mohammed Saem
         </Link>
 
         {/* Nav Links */}
-        <ul className={`nav-links ${isOpen ? 'open' : ''}`}>
+        <ul id="mobile-nav" className={`nav-links ${isOpen ? 'open' : ''}`}>
           <li className="nav-item">
             <Link
               to="/#hero"
@@ -129,8 +138,11 @@ export default function Navbar() {
 
 
         <button
+          type="button"
           className="nav-toggle"
           onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          aria-controls="mobile-nav"
           aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
         >
           {isOpen ? <X size={26} /> : <Menu size={26} />}

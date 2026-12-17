@@ -1,58 +1,24 @@
-import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageSquare, Terminal } from 'lucide-react';
-
-const ROLES = [
-  'Full Stack Web Developer',
-  'MERN Stack Developer',
-  'React JS Developer',
-  'Node.js Developer'
-];
+import { ArrowRight, MessageSquare } from 'lucide-react';
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [fadeClass, setFadeClass] = useState('fade-in-active');
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setFadeClass('fade-out-active');
-
-      const timer = setTimeout(() => {
-        setRoleIndex((prev) => (prev + 1) % ROLES.length);
-        setFadeClass('fade-in-active');
-      }, 300);
-
-      return () => clearTimeout(timer);
-    }, 2000);
-
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <section id="hero">
-      <div className="bg-blob bg-blob-1"></div>
-      <div className="bg-blob bg-blob-2"></div>
-
       <div className="container">
         <div className="hero-wrapper">
-
           <div className="hero-content reveal">
-            <div className="hero-tagline animate-fade-in">
-              <Terminal size={14} style={{ marginRight: '6px', verticalAlign: 'middle', display: 'inline-block' }} />
-              Available for Freelance & Full-time
+            <div className="hero-tagline">
+              Full Stack Web Developer · Rajasthan, India
             </div>
 
             <h1 className="hero-title reveal-delay-1">
-              Hi, I'm <span className="gradient-text">Mohammed
-                Saem</span><br />
-              <span className={`role-text-switch ${fadeClass}`}>
-                {ROLES[roleIndex]}
-              </span>
+              Hi, I'm <span className="gradient-text">Mohammed Saem</span>
             </h1>
 
-         <p className="hero-desc reveal-delay-2">
-  I'm a Full Stack Web Developer specializing in the MERN stack. I build fast, responsive web applications with React on the frontend and Node.js, Express and MongoDB on the backend, from the user interface to the database.
-</p>
+            <p className="hero-desc reveal-delay-2">
+              I build full-stack web applications with React on the frontend and Node.js, Express,
+              and MongoDB on the backend, handling both user interfaces and database integration.
+            </p>
 
             <div className="hero-actions reveal-delay-3">
               <Link
@@ -83,13 +49,17 @@ export default function Hero() {
 
           <div className="hero-image-area reveal reveal-delay-2">
             <div className="profile-frame">
-              <div className="ring-deco"></div>
-              <div className="profile-monogram">
-                <span className="gradient-text">MS</span>
-              </div>
+              <img
+                src="/saemprotfolio_image.jpg"
+                alt="Mohammed Saem"
+                width="1086"
+                height="1448"
+                loading="eager"
+                decoding="async"
+                className="profile-photo"
+              />
             </div>
           </div>
-
         </div>
       </div>
     </section>
