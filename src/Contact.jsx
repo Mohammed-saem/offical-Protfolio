@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, MapPin, Send } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
+import { Loader2 } from 'lucide-react';
 
 
 const API_URL = import.meta.env.DEV
@@ -69,11 +70,13 @@ export default function Contact() {
           message: 'Thank you! Your message has been sent successfully.'
         });
         setFormData(INITIAL_FORM);
+        setTimeout(() => setStatus(null), 3000);
       } else {
         setStatus({
           type: 'error',
           message: data.message || data.error || 'Failed to send message.'
         });
+        setTimeout(() => setStatus(null), 3000);
       }
     } catch (error) {
       console.error('API Error:', error);
@@ -264,13 +267,21 @@ export default function Contact() {
                 </div>
               )}
 
+
+
               <button
                 type="submit"
                 className="glow-btn glow-btn-primary submit-btn"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? 'Sending Message...' : 'Send Message'}
-                <Send size={16} style={{ marginLeft: '6px' }} />
+                {isSubmitting ? (
+                  <Loader2 size={18} className="spinner" />
+                ) : (
+                  <>
+                    Send Message
+                    <Send size={16} style={{ marginLeft: '6px' }} />
+                  </>
+                )}
               </button>
             </form>
           </div>
