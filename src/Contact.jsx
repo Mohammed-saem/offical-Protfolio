@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
-import { Mail, MapPin, Send } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Mail, MapPin, Send, Loader2 } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
-import { Loader2 } from 'lucide-react';
 
 
 const API_URL = import.meta.env.DEV
@@ -21,6 +20,20 @@ export default function Contact() {
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [status, setStatus] = useState({ type: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const statusTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+    };
+  }, []);
+
+  const scheduleStatusClear = () => {
+    if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+    statusTimerRef.current = setTimeout(() => {
+      setStatus({ type: '', message: '' });
+    }, 3000);
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -70,13 +83,13 @@ export default function Contact() {
           message: 'Thank you! Your message has been sent successfully.'
         });
         setFormData(INITIAL_FORM);
-        setTimeout(() => setStatus(null), 3000);
+        scheduleStatusClear();
       } else {
         setStatus({
           type: 'error',
           message: data.message || data.error || 'Failed to send message.'
         });
-        setTimeout(() => setStatus(null), 3000);
+        scheduleStatusClear();
       }
     } catch (error) {
       console.error('API Error:', error);
@@ -86,6 +99,7 @@ export default function Contact() {
           ? 'Server is taking too long to respond. Please try again.'
           : 'Something went wrong. Please try again later.'
       });
+      scheduleStatusClear();
     } finally {
       clearTimeout(timer);
       setIsSubmitting(false);
@@ -261,7 +275,7 @@ export default function Contact() {
                 ></textarea>
               </div>
 
-              {status.message && (
+              {status?.message && (
                 <div className={`form-status-msg ${status.type}`}>
                   {status.message}
                 </div>

@@ -47,7 +47,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="hero-image-area reveal reveal-delay-2">
+          <div className="reveal reveal-delay-2">
             <div className="profile-frame">
               <img
                 src="/saemprotfolio_image.jpg"
