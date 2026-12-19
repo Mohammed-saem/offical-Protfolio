@@ -1,14 +1,33 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageSquare } from 'lucide-react';
 
+const ROLES = [
+  'Full Stack Web Developer',
+  'MERN Stack Developer',
+  'React Developer'
+];
+
 export default function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 1500);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section id="hero">
       <div className="container">
         <div className="hero-wrapper">
           <div className="hero-content reveal">
             <div className="hero-tagline">
-              Full Stack Web Developer · Rajasthan, India
+              <span key={roleIndex} className="role-text-switch">
+                {ROLES[roleIndex]}
+              </span>{' '}
+              · Rajasthan, India
             </div>
 
             <h1 className="hero-title reveal-delay-1">
@@ -47,7 +66,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="reveal reveal-delay-2">
+          <div className="hero-image-area reveal reveal-delay-2">
             <div className="profile-frame">
               <img
                 src="/saemprotfolio_image.jpg"
